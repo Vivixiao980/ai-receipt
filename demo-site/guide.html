@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 老板小票 Skill 使用说明</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#191919;--brown:#3b2e26;--cream:#fff8ef;--paper:#fbf5e6;--white:#fff;--soft:#f4e8d8;--coral:#d97757;--muted:#6c625b;--line:2.5px;--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",sans-serif;--mono:"JetBrains Mono",monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--cream);font-family:var(--sans);line-height:1.7;letter-spacing:0}
+    a{color:inherit}
+    button{font:inherit}
+    :where(a,button):focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+    .topbar{min-height:48px;padding:10px 24px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:var(--cream);font:700 11px/1.4 var(--mono)}
+    .topbar a{text-decoration:none}
+    .topbar nav{display:flex;gap:20px}
+    .topbar nav a{opacity:.78}
+    .topbar nav a:hover{opacity:1;color:var(--coral)}
+    .band{border-bottom:var(--line) solid var(--ink)}
+    .band.soft{background:var(--soft)}
+    .inner{width:min(1040px,calc(100% - 48px));margin:0 auto;padding:72px 0}
+    .intro .inner{padding-top:66px}
+    .kicker{display:block;margin-bottom:12px;color:#b95838;font:700 11px/1.4 var(--mono)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:850px;margin-bottom:20px;font:900 54px/1.2 var(--serif)}
+    h2{margin-bottom:16px;font:900 38px/1.3 var(--serif)}
+    h3{font:900 22px/1.4 var(--serif)}
+    .lead{max-width:760px;margin-bottom:32px;color:var(--brown);font-size:17px}
+    .scene{margin:42px 0 0;border:var(--line) solid var(--ink);background:var(--white);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+    .scene img{display:block;width:100%;aspect-ratio:16/6;object-fit:cover;object-position:center}
+    .prompt{padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:var(--line) solid var(--ink);background:var(--ink);color:var(--cream)}
+    .prompt small{display:block;margin-bottom:7px;color:var(--coral);font:700 10px/1.4 var(--mono)}
+    .prompt p{margin:0;font:700 18px/1.6 var(--serif)}
+    .copy{min-height:42px;padding:0 16px;border:var(--line) solid var(--ink);background:var(--coral);color:var(--cream);cursor:pointer;font-weight:700;white-space:nowrap}
+    .copy:hover{background:var(--cream);color:var(--ink)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);border:var(--line) solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--ink)}
+    .step{min-height:220px;padding:24px;border-left:var(--line) solid var(--ink)}
+    .step:first-child{border-left:0}
+    .step b{width:34px;height:34px;margin-bottom:22px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--coral);color:var(--cream);font:700 12px/1 var(--mono)}
+    .step h3{margin-bottom:10px;font-size:19px}
+    .step p{margin:0;color:var(--brown);font-size:13px}
+    .usage-list{border:var(--line) solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--ink)}
+    .usage-row{padding:24px;display:grid;grid-template-columns:190px 1fr auto;gap:24px;align-items:center;border-top:1.5px dashed rgba(25,25,25,.4)}
+    .usage-row:first-child{border-top:0}
+    .usage-row h3{margin:0;font-size:18px}
+    .usage-row p{margin:0;color:var(--brown);font-size:13px}
+    .usage-row .copy{background:var(--cream);color:var(--ink)}
+    .usage-row .copy:hover{background:var(--coral);color:var(--cream)}
+    .case{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--ink)}
+    .case>div{padding:30px}
+    .case>div+div{border-left:var(--line) solid var(--ink);background:var(--paper)}
+    .case ul{margin:0;padding-left:20px;color:var(--brown)}
+    .case-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+    .link-button{min-height:44px;padding:8px 16px;display:inline-flex;align-items:center;border:var(--line) solid var(--ink);background:var(--coral);color:var(--cream);text-decoration:none;font-weight:700}
+    .link-button.secondary{background:var(--cream);color:var(--ink)}
+    .deliverables{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .deliverable{min-height:156px;padding:20px;border:var(--line) solid var(--ink);background:var(--white)}
+    .deliverable code{display:block;margin-bottom:12px;color:#b95838;font:700 11px/1.5 var(--mono);overflow-wrap:anywhere}
+    .deliverable p{margin:0;color:var(--brown);font-size:13px}
+    .note{margin-top:28px;padding:20px 22px;border-left:9px solid var(--coral);background:var(--ink);color:var(--cream)}
+    .note strong{color:var(--coral)}
+    footer{padding:32px 20px;background:var(--ink);color:rgba(255,248,239,.68);text-align:center;font:600 10px/1.8 var(--mono)}
+    @media(max-width:820px){h1{font-size:42px}.steps,.deliverables{grid-template-columns:1fr 1fr}.step:nth-child(odd){border-left:0}.step:nth-child(n+3){border-top:var(--line) solid var(--ink)}.usage-row{grid-template-columns:1fr}.usage-row .copy{justify-self:start}.case{grid-template-columns:1fr}.case>div+div{border-left:0;border-top:var(--line) solid var(--ink)}}
+    @media(max-width:560px){.topbar{padding:10px 14px}.topbar nav{display:none}.inner{width:calc(100% - 28px);padding:54px 0}h1{font-size:36px}h2{font-size:30px}.lead{font-size:15px}.scene img{aspect-ratio:16/9}.prompt{grid-template-columns:1fr}.copy{justify-self:start}.steps,.deliverables{grid-template-columns:1fr}.step,.step:nth-child(odd){min-height:0;border-left:0;border-top:var(--line) solid var(--ink)}.step:first-child{border-top:0}.usage-row{padding:20px}.case>div{padding:22px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/">today-not-wasted / skill guide</a><nav><a href="#start">开始</a><a href="#test">测试</a><a href="#case">案例</a><a href="#output">产物</a></nav></div>
+
+  <header class="band intro" id="start">
+    <div class="inner">
+      <span class="kicker">AI BOSS RECEIPT / 使用说明</span>
+      <h1>做完一件事，别只拿结果。让 AI 把账、方法和你的成长一起交出来。</h1>
+      <p class="lead">这个 Skill 会读取刚刚完成的 Codex 任务，生成一张老板视角小票和完整复盘。你不需要记字段，也不需要写很长的提示词。</p>
+      <div class="prompt">
+        <div><small>最短调用语</small><p id="quickPrompt">用小票复盘法复盘刚才的任务，放到桌面。</p></div>
+        <button class="copy" type="button" data-copy="quickPrompt">复制调用语</button>
+      </div>
+      <figure class="scene"><img src="xiaovi-guide.png" alt="小 V 把复杂任务整理成清晰路径"></figure>
+    </div>
+  </header>
+
+  <section class="band soft" id="test">
+    <div class="inner">
+      <span class="kicker">TRY IT / 去其他项目测试</span>
+      <h2>四步就能拿到第一张自己的小票</h2>
+      <div class="steps">
+        <article class="step"><b>1</b><h3>完成一项工作</h3><p>在任意 Codex 项目里正常做完网页、研究、文案、数据分析或其他任务。</p></article>
+        <article class="step"><b>2</b><h3>说最短调用语</h3><p>不需要再列费用、Token、SOP、夸夸等字段，Skill 会默认生成完整版本。</p></article>
+        <article class="step"><b>3</b><h3>打开桌面文件夹</h3><p>桌面会出现按日期和项目名归档的 `AI老板小票` 文件夹。</p></article>
+        <article class="step"><b>4</b><h3>看账，也看方法</h3><p>先核对数字和证据，再看 SOP、踩坑、夸夸与下一轮派活建议。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="inner">
+      <span class="kicker">PROMPTS / 三种常用说法</span>
+      <h2>只在需要时，多说一点点</h2>
+      <div class="usage-list">
+        <div class="usage-row"><h3>刚完成的任务</h3><p id="promptLatest">用小票复盘法复盘刚才的任务，放到桌面。</p><button class="copy" type="button" data-copy="promptLatest">复制</button></div>
+        <div class="usage-row"><h3>指定某个项目</h3><p id="promptQuery">用小票复盘法复盘关于「项目关键词」的那次任务，放到桌面。</p><button class="copy" type="button" data-copy="promptQuery">复制</button></div>
+        <div class="usage-row"><h3>强调老板视角</h3><p id="promptBoss">用 AI 老板小票复盘刚刚完成的项目：告诉我投入产出、AI 的可复核工作路径、留下的 SOP 和踩坑、我做得好的地方、下次怎样派活更好，并放到桌面。</p><button class="copy" type="button" data-copy="promptBoss">复制</button></div>
+      </div>
+      <div class="note"><strong>同时开着多个任务？</strong> 在调用语里加项目关键词，避免把别的对话和 Token 算进来。</div>
+    </div>
+  </section>
+
+  <section class="band soft" id="case">
+    <div class="inner">
+      <span class="kicker">BUILT-IN CASE / 内置模拟案例</span>
+      <h2>先用一个完整案例试跑</h2>
+      <div class="case">
+        <div><h3>MUSEBOX 社媒营销研究</h3><p>创业者让 AI 搜索适合产品的营销话术、视频和选题，得到了很多灵感，但尚未发布，产品 Key Message 也没有拍板。</p><ul><li>已经得到：样本、叙事路线、选题与视频开场</li><li>尚未得到：真实发布数据与增长结果</li><li>老板下一步：选方向，做最小测试</li></ul></div>
+        <div><h3>直接这样测试</h3><p id="promptDemo">用 AI 老板小票生成内置的「社媒营销研究」模拟案例，放到桌面。</p><div class="case-actions"><button class="copy" type="button" data-copy="promptDemo">复制测试任务</button><a class="link-button secondary" href="/">打开完整案例</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="output">
+    <div class="inner">
+      <span class="kicker">OUTPUT / 每次会得到什么</span>
+      <h2>一张能看，一套能交接</h2>
+      <div class="deliverables">
+        <article class="deliverable"><code>AI老板小票.html</code><p>浏览、打印、保存图片，并查看完整老板复盘。</p></article>
+        <article class="deliverable"><code>复盘证据.md</code><p>适合阅读、归档和交接的证据摘要。</p></article>
+        <article class="deliverable"><code>复盘证据.json</code><p>结构化的日志、Token、费用和复盘数据。</p></article>
+        <article class="deliverable"><code>文本小票.txt</code><p>适合粘贴到聊天、周报或项目记录。</p></article>
+      </div>
+      <div class="note"><strong>怎么看数字：</strong> Token 和工具记录来自日志；费用按官方 API 单价估算；AI 活跃时间会排除长时间空闲；真人工时和净价值是娱乐估算，点小票上的 `?` 可以查看公式。</div>
+    </div>
+  </section>
+
+  <footer>当前版本需要在任务结束后主动调用 · 只复盘可观察的目标、动作、证据和结果 · 不展示隐藏思维链</footer>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const target=document.getElementById(button.dataset.copy);const text=target.textContent.trim();const original=button.textContent;try{await navigator.clipboard.writeText(text)}catch(error){const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove()}button.textContent='已复制';setTimeout(()=>button.textContent=original,1400)}));
+  </script>
+</body>
+</html>

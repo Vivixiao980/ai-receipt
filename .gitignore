@@ -1,0 +1,8 @@
+.DS_Store
+.vercel/
+__pycache__/
+*.pyc
+AI老板小票/
+复盘证据.*
+文本小票.txt
+

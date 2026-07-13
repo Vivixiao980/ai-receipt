@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 小票"
+  short_description: "任务结束后打一张今天没白干的复盘小票"
+  default_prompt: "用 $ai-receipt 复盘刚才的任务，生成 AI 小票并放到桌面。"
